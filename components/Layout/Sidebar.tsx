@@ -1,163 +1,237 @@
-'use client'
+"use client";
 
-import React, { useState } from 'react'
-import Link from 'next/link'
-import { usePathname } from 'next/navigation'
-import { motion, AnimatePresence } from 'framer-motion'
-import { useAuth } from '@/contexts/AuthContext'
-import { Home, User, Calendar, CheckSquare, FileText, BarChart3, Bell, Download, Users, BookOpen, ClipboardList, TrendingUp, MessageSquare, UserCheck, Building, Settings, Shield, Clock, X, GraduationCap, LogOut, ChevronDown } from 'lucide-react'
+import React, { useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { motion, AnimatePresence } from "framer-motion";
+import { useAuth } from "@/contexts/AuthContext";
+import {
+  Home,
+  User,
+  Calendar,
+  CheckSquare,
+  FileText,
+  BarChart3,
+  Bell,
+  Download,
+  Users,
+  BookOpen,
+  ClipboardList,
+  TrendingUp,
+  MessageSquare,
+  UserCheck,
+  Building,
+  Settings,
+  Shield,
+  Clock,
+  X,
+  GraduationCap,
+  LogOut,
+  ChevronDown,
+} from "lucide-react";
 
 interface SidebarProps {
-  onClose?: () => void
+  onClose?: () => void;
 }
 
 const Sidebar: React.FC<SidebarProps> = ({ onClose }) => {
-  const { user, logout } = useAuth()
-  const pathname = usePathname()
-  const [expandedSections, setExpandedSections] = useState<string[]>(['main'])
+  const { user, logout } = useAuth();
+  const pathname = usePathname();
+  const [expandedSections, setExpandedSections] = useState<string[]>(["main"]);
 
   const toggleSection = (section: string) => {
-    setExpandedSections(prev => 
-      prev.includes(section) 
-        ? prev.filter(s => s !== section)
+    setExpandedSections((prev) =>
+      prev.includes(section)
+        ? prev.filter((s) => s !== section)
         : [...prev, section]
-    )
-  }
+    );
+  };
 
   const getMenuSections = () => {
     switch (user?.role) {
-      case 'student':
+      case "student":
         return [
           {
-            id: 'main',
-            title: 'Main',
+            id: "main",
+            title: "Main",
             items: [
-              { name: 'Dashboard', href: '/student', icon: Home },
-              { name: 'Profile', href: '/student/profile', icon: User },
-            ]
+              { name: "Dashboard", href: "/student", icon: Home },
+              { name: "Profile", href: "/student/profile", icon: User },
+            ],
           },
           {
-            id: 'academic',
-            title: 'Academic',
+            id: "academic",
+            title: "Academic",
             items: [
-              { name: 'Timetable', href: '/student/timetable', icon: Calendar },
-              { name: 'Attendance', href: '/student/attendance', icon: CheckSquare },
-              { name: 'Assignments', href: '/student/assignments', icon: FileText },
-              { name: 'Results', href: '/student/results', icon: BarChart3 },
-            ]
+              { name: "Timetable", href: "/student/timetable", icon: Calendar },
+              {
+                name: "Attendance",
+                href: "/student/attendance",
+                icon: CheckSquare,
+              },
+              {
+                name: "Assignments",
+                href: "/student/assignments",
+                icon: FileText,
+              },
+              { name: "Results", href: "/student/results", icon: BarChart3 },
+            ],
           },
           {
-            id: 'resources',
-            title: 'Resources',
+            id: "resources",
+            title: "Resources",
             items: [
-              { name: 'Announcements', href: '/student/announcements', icon: Bell },
-              { name: 'Downloads', href: '/student/downloads', icon: Download },
-            ]
-          }
-        ]
-      case 'teacher':
+              {
+                name: "Announcements",
+                href: "/student/announcements",
+                icon: Bell,
+              },
+              { name: "Downloads", href: "/student/downloads", icon: Download },
+            ],
+          },
+        ];
+      case "teacher":
         return [
           {
-            id: 'main',
-            title: 'Main',
+            id: "main",
+            title: "Main",
             items: [
-              { name: 'Dashboard', href: '/teacher', icon: Home },
-              { name: 'Profile', href: '/teacher/profile', icon: User },
-            ]
+              { name: "Dashboard", href: "/teacher", icon: Home },
+              { name: "Profile", href: "/teacher/profile", icon: User },
+            ],
           },
           {
-            id: 'teaching',
-            title: 'Teaching',
+            id: "teaching",
+            title: "Teaching",
             items: [
-              { name: 'Classes', href: '/teacher/classes', icon: BookOpen },
-              { name: 'Attendance', href: '/teacher/attendance', icon: CheckSquare },
-              { name: 'Assignments', href: '/teacher/assignments', icon: ClipboardList },
-              { name: 'Performance', href: '/teacher/performance', icon: TrendingUp },
-            ]
+              { name: "Classes", href: "/teacher/classes", icon: BookOpen },
+              {
+                name: "Attendance",
+                href: "/teacher/attendance",
+                icon: CheckSquare,
+              },
+              {
+                name: "Assignments",
+                href: "/teacher/assignments",
+                icon: ClipboardList,
+              },
+              {
+                name: "Performance",
+                href: "/teacher/performance",
+                icon: TrendingUp,
+              },
+            ],
           },
           {
-            id: 'communication',
-            title: 'Communication',
+            id: "communication",
+            title: "Communication",
             items: [
-              { name: 'Announcements', href: '/teacher/announcements', icon: MessageSquare },
-              { name: 'Leaves', href: '/teacher/leaves', icon: Calendar },
-            ]
-          }
-        ]
-      case 'principal':
+              {
+                name: "Announcements",
+                href: "/teacher/announcements",
+                icon: MessageSquare,
+              },
+              { name: "Leaves", href: "/teacher/leaves", icon: Calendar },
+            ],
+          },
+        ];
+      case "principal":
         return [
           {
-            id: 'main',
-            title: 'Main',
+            id: "main",
+            title: "Main",
             items: [
-              { name: 'Dashboard', href: '/principal', icon: Home },
-              { name: 'Profile', href: '/principal/profile', icon: User },
-              { name: 'Overview', href: '/principal/overview', icon: BarChart3 },
-            ]
+              { name: "Dashboard", href: "/principal", icon: Home },
+              { name: "Profile", href: "/principal/profile", icon: User },
+              {
+                name: "Overview",
+                href: "/principal/overview",
+                icon: BarChart3,
+              },
+            ],
           },
           {
-            id: 'management',
-            title: 'Management',
+            id: "management",
+            title: "Management",
             items: [
-              { name: 'Staff', href: '/principal/staff', icon: Users },
-              { name: 'Reports', href: '/principal/reports', icon: ClipboardList },
-              { name: 'Events', href: '/principal/events', icon: Calendar },
-            ]
+              { name: "Staff", href: "/principal/staff", icon: Users },
+              {
+                name: "Reports",
+                href: "/principal/reports",
+                icon: ClipboardList,
+              },
+              { name: "Events", href: "/principal/events", icon: Calendar },
+            ],
           },
           {
-            id: 'communication',
-            title: 'Communication',
+            id: "communication",
+            title: "Communication",
             items: [
-              { name: 'Circulars', href: '/principal/circulars', icon: FileText },
-              { name: 'Permissions', href: '/principal/permissions', icon: Shield },
-            ]
-          }
-        ]
-      case 'admin':
+              {
+                name: "Circulars",
+                href: "/principal/circulars",
+                icon: FileText,
+              },
+              {
+                name: "Permissions",
+                href: "/principal/permissions",
+                icon: Shield,
+              },
+            ],
+          },
+        ];
+      case "admin":
         return [
           {
-            id: 'main',
-            title: 'Main',
-            items: [
-              { name: 'Dashboard', href: '/admin', icon: Home },
-            ]
+            id: "main",
+            title: "Main",
+            items: [{ name: "Dashboard", href: "/admin", icon: Home }],
           },
           {
-            id: 'system',
-            title: 'System Management',
+            id: "system",
+            title: "System Management",
             items: [
-              { name: 'Users', href: '/admin/users', icon: Users },
-              { name: 'Roles', href: '/admin/roles', icon: UserCheck },
-              { name: 'Structure', href: '/admin/structure', icon: Building },
-              { name: 'Settings', href: '/admin/settings', icon: Settings },
-            ]
+              { name: "Users", href: "/admin/users", icon: Users },
+              { name: "Roles", href: "/admin/roles", icon: UserCheck },
+              { name: "Structure", href: "/admin/structure", icon: Building },
+              { name: "Settings", href: "/admin/settings", icon: Settings },
+            ],
           },
           {
-            id: 'operations',
-            title: 'Operations',
+            id: "operations",
+            title: "Operations",
             items: [
-              { name: 'Timetable', href: '/admin/timetable', icon: Clock },
-              { name: 'Reports', href: '/admin/reports', icon: BarChart3 },
-              { name: 'Announcements', href: '/admin/announcements', icon: Bell },
-            ]
-          }
-        ]
+              { name: "Timetable", href: "/admin/timetable", icon: Clock },
+              { name: "Reports", href: "/admin/reports", icon: BarChart3 },
+              {
+                name: "Announcements",
+                href: "/admin/announcements",
+                icon: Bell,
+              },
+            ],
+          },
+        ];
       default:
-        return []
+        return [];
     }
-  }
+  };
 
-  const menuSections = getMenuSections()
+  const menuSections = getMenuSections();
 
   const getRoleColor = () => {
     switch (user?.role) {
-      case 'student': return 'from-blue-500 to-indigo-600'
-      case 'teacher': return 'from-green-500 to-emerald-600'
-      case 'principal': return 'from-purple-500 to-indigo-600'
-      case 'admin': return 'from-red-500 to-pink-600'
-      default: return 'from-gray-500 to-gray-600'
+      case "student":
+        return "from-blue-500 to-indigo-600";
+      case "teacher":
+        return "from-green-500 to-emerald-600";
+      case "principal":
+        return "from-purple-500 to-indigo-600";
+      case "admin":
+        return "from-red-500 to-pink-600";
+      default:
+        return "from-gray-500 to-gray-600";
     }
-  }
+  };
 
   return (
     <motion.div
@@ -179,7 +253,9 @@ const Sidebar: React.FC<SidebarProps> = ({ onClose }) => {
             </div>
             <div>
               <h1 className="text-xl font-bold text-white">EduManage</h1>
-              <p className="text-sm text-white/80 capitalize">{user?.role} Portal</p>
+              <p className="text-sm text-white/80 capitalize">
+                {user?.role} Portal
+              </p>
             </div>
           </motion.div>
           {onClose && (
@@ -206,16 +282,20 @@ const Sidebar: React.FC<SidebarProps> = ({ onClose }) => {
           <div className="relative">
             <img
               className="h-12 w-12 rounded-full border-2 border-gray-200"
-              src={user?.avatar || '/placeholder.svg?height=48&width=48'}
+              src={user?.avatar || "/placeholder.svg?height=48&width=48"}
               alt={user?.name}
             />
             <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 border-2 border-white rounded-full"></div>
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-semibold text-gray-900 truncate">{user?.name}</p>
+            <p className="text-sm font-semibold text-gray-900 truncate">
+              {user?.name}
+            </p>
             <p className="text-xs text-gray-500 capitalize">{user?.role}</p>
             {user?.class && (
-              <p className="text-xs text-gray-400">{user.class} - {user.section}</p>
+              <p className="text-xs text-gray-400">
+                {user.class} - {user.section}
+              </p>
             )}
           </div>
         </div>
@@ -236,26 +316,28 @@ const Sidebar: React.FC<SidebarProps> = ({ onClose }) => {
             >
               <span>{section.title}</span>
               <motion.div
-                animate={{ rotate: expandedSections.includes(section.id) ? 180 : 0 }}
+                animate={{
+                  rotate: expandedSections.includes(section.id) ? 180 : 0,
+                }}
                 transition={{ duration: 0.2 }}
               >
                 <ChevronDown className="w-4 h-4" />
               </motion.div>
             </button>
-            
+
             <AnimatePresence>
               {expandedSections.includes(section.id) && (
                 <motion.div
                   initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: 'auto' }}
+                  animate={{ opacity: 1, height: "auto" }}
                   exit={{ opacity: 0, height: 0 }}
                   transition={{ duration: 0.3 }}
                   className="space-y-1 mt-2"
                 >
                   {section.items.map((item, itemIndex) => {
-                    const isActive = pathname === item.href
-                    const Icon = item.icon
-                    
+                    const isActive = pathname === item.href;
+                    const Icon = item.icon;
+
                     return (
                       <motion.div
                         key={item.name}
@@ -269,12 +351,14 @@ const Sidebar: React.FC<SidebarProps> = ({ onClose }) => {
                           className={`group flex items-center px-3 py-2.5 text-sm font-medium rounded-lg transition-all duration-200 ${
                             isActive
                               ? `bg-gradient-to-r ${getRoleColor()} text-white shadow-lg`
-                              : 'text-gray-700 hover:bg-gray-100 hover:text-gray-900'
+                              : "text-gray-700 hover:bg-gray-100 hover:text-gray-900"
                           }`}
                         >
                           <Icon
                             className={`mr-3 h-5 w-5 transition-colors ${
-                              isActive ? 'text-white' : 'text-gray-400 group-hover:text-gray-500'
+                              isActive
+                                ? "text-white"
+                                : "text-gray-400 group-hover:text-gray-500"
                             }`}
                           />
                           <span className="truncate">{item.name}</span>
@@ -286,7 +370,7 @@ const Sidebar: React.FC<SidebarProps> = ({ onClose }) => {
                           )}
                         </Link>
                       </motion.div>
-                    )
+                    );
                   })}
                 </motion.div>
               )}
@@ -313,7 +397,7 @@ const Sidebar: React.FC<SidebarProps> = ({ onClose }) => {
         </motion.button>
       </motion.div>
     </motion.div>
-  )
-}
+  );
+};
 
-export default Sidebar
+export default Sidebar;

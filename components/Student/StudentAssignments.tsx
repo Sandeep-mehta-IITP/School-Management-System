@@ -1,39 +1,56 @@
-"use client"
+"use client";
 
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { FileText, Clock, CheckCircle, AlertCircle, Upload, Download } from 'lucide-react';
-import Card from '../UI/Card';
-import MetricCard from '../UI/MetricCard';
-import { assignments } from '../../data/dummyData';
+import React, { useState } from "react";
+import { motion } from "framer-motion";
+import {
+  FileText,
+  Clock,
+  CheckCircle,
+  AlertCircle,
+  Upload,
+  Download,
+} from "lucide-react";
+import Card from "../ui/Card";
+import MetricCard from "../ui/MetricCard";
+import { assignments } from "../../data/dummyData";
 
 const StudentAssignments: React.FC = () => {
-  const [filter, setFilter] = useState('all');
+  const [filter, setFilter] = useState("all");
 
-  const filteredAssignments = assignments.filter(assignment => {
-    if (filter === 'all') return true;
+  const filteredAssignments = assignments.filter((assignment) => {
+    if (filter === "all") return true;
     return assignment.status === filter;
   });
 
-  const pendingCount = assignments.filter(a => a.status === 'pending').length;
-  const submittedCount = assignments.filter(a => a.status === 'submitted').length;
-  const averageMarks = assignments
-    .filter(a => a.marks !== null)
-    .reduce((sum, a) => sum + (a.marks || 0), 0) / assignments.filter(a => a.marks !== null).length;
+  const pendingCount = assignments.filter((a) => a.status === "pending").length;
+  const submittedCount = assignments.filter(
+    (a) => a.status === "submitted"
+  ).length;
+  const averageMarks =
+    assignments
+      .filter((a) => a.marks !== null)
+      .reduce((sum, a) => sum + (a.marks || 0), 0) /
+    assignments.filter((a) => a.marks !== null).length;
 
   const getStatusIcon = (status: string) => {
     switch (status) {
-      case 'submitted': return CheckCircle;
-      case 'pending': return Clock;
-      default: return AlertCircle;
+      case "submitted":
+        return CheckCircle;
+      case "pending":
+        return Clock;
+      default:
+        return AlertCircle;
     }
   };
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'submitted': return 'text-green-600 bg-green-100';
-      case 'pending': return 'text-yellow-600 bg-yellow-100';
-      default: return 'text-red-600 bg-red-100';
+      case "submitted":
+        return "text-green-600 bg-green-100";
+      case "pending":
+        return "text-yellow-600 bg-yellow-100";
+      default:
+        return "text-red-600 bg-red-100";
     }
   };
 
@@ -92,17 +109,17 @@ const StudentAssignments: React.FC = () => {
         <Card>
           <div className="flex space-x-1 bg-gray-100 p-1 rounded-lg">
             {[
-              { key: 'all', label: 'All Assignments' },
-              { key: 'pending', label: 'Pending' },
-              { key: 'submitted', label: 'Submitted' }
-            ].map(tab => (
+              { key: "all", label: "All Assignments" },
+              { key: "pending", label: "Pending" },
+              { key: "submitted", label: "Submitted" },
+            ].map((tab) => (
               <button
                 key={tab.key}
                 onClick={() => setFilter(tab.key)}
                 className={`flex-1 py-2 px-4 rounded-md text-sm font-medium transition-all ${
                   filter === tab.key
-                    ? 'bg-white text-blue-600 shadow-sm'
-                    : 'text-gray-600 hover:text-gray-800'
+                    ? "bg-white text-blue-600 shadow-sm"
+                    : "text-gray-600 hover:text-gray-800"
                 }`}
               >
                 {tab.label}
@@ -122,7 +139,7 @@ const StudentAssignments: React.FC = () => {
         {filteredAssignments.map((assignment, index) => {
           const StatusIcon = getStatusIcon(assignment.status);
           const daysUntilDue = getDaysUntilDue(assignment.dueDate);
-          
+
           return (
             <motion.div
               key={assignment.id}
@@ -134,41 +151,67 @@ const StudentAssignments: React.FC = () => {
                 <div className="flex items-start justify-between">
                   <div className="flex-1">
                     <div className="flex items-center space-x-3 mb-3">
-                      <div className={`p-2 rounded-lg ${getStatusColor(assignment.status)}`}>
+                      <div
+                        className={`p-2 rounded-lg ${getStatusColor(
+                          assignment.status
+                        )}`}
+                      >
                         <StatusIcon className="w-5 h-5" />
                       </div>
                       <div>
-                        <h3 className="text-lg font-semibold text-gray-800">{assignment.title}</h3>
-                        <p className="text-sm text-gray-600">{assignment.subject}</p>
+                        <h3 className="text-lg font-semibold text-gray-800">
+                          {assignment.title}
+                        </h3>
+                        <p className="text-sm text-gray-600">
+                          {assignment.subject}
+                        </p>
                       </div>
                     </div>
-                    
-                    <p className="text-gray-700 mb-4">{assignment.description}</p>
-                    
+
+                    <p className="text-gray-700 mb-4">
+                      {assignment.description}
+                    </p>
+
                     <div className="flex items-center space-x-6 text-sm text-gray-600">
                       <div className="flex items-center space-x-1">
                         <Clock className="w-4 h-4" />
-                        <span>Due: {new Date(assignment.dueDate).toLocaleDateString()}</span>
+                        <span>
+                          Due:{" "}
+                          {new Date(assignment.dueDate).toLocaleDateString()}
+                        </span>
                       </div>
-                      
-                      {assignment.status === 'pending' && (
-                        <div className={`flex items-center space-x-1 ${
-                          daysUntilDue <= 1 ? 'text-red-600' : daysUntilDue <= 3 ? 'text-yellow-600' : 'text-green-600'
-                        }`}>
+
+                      {assignment.status === "pending" && (
+                        <div
+                          className={`flex items-center space-x-1 ${
+                            daysUntilDue <= 1
+                              ? "text-red-600"
+                              : daysUntilDue <= 3
+                              ? "text-yellow-600"
+                              : "text-green-600"
+                          }`}
+                        >
                           <AlertCircle className="w-4 h-4" />
                           <span>
-                            {daysUntilDue > 0 ? `${daysUntilDue} days left` : 'Overdue'}
+                            {daysUntilDue > 0
+                              ? `${daysUntilDue} days left`
+                              : "Overdue"}
                           </span>
                         </div>
                       )}
-                      
+
                       {assignment.submittedDate && (
                         <div className="flex items-center space-x-1 text-green-600">
                           <CheckCircle className="w-4 h-4" />
-                          <span>Submitted: {new Date(assignment.submittedDate).toLocaleDateString()}</span>
+                          <span>
+                            Submitted:{" "}
+                            {new Date(
+                              assignment.submittedDate
+                            ).toLocaleDateString()}
+                          </span>
                         </div>
                       )}
-                      
+
                       {assignment.marks && (
                         <div className="flex items-center space-x-1 text-blue-600">
                           <FileText className="w-4 h-4" />
@@ -177,9 +220,9 @@ const StudentAssignments: React.FC = () => {
                       )}
                     </div>
                   </div>
-                  
+
                   <div className="ml-6 flex flex-col space-y-2">
-                    {assignment.status === 'pending' ? (
+                    {assignment.status === "pending" ? (
                       <button className="flex items-center space-x-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
                         <Upload className="w-4 h-4" />
                         <span>Submit</span>
@@ -190,9 +233,14 @@ const StudentAssignments: React.FC = () => {
                         <span>Download</span>
                       </button>
                     )}
-                    
-                    <span className={`px-3 py-1 rounded-full text-xs font-medium text-center ${getStatusColor(assignment.status)}`}>
-                      {assignment.status.charAt(0).toUpperCase() + assignment.status.slice(1)}
+
+                    <span
+                      className={`px-3 py-1 rounded-full text-xs font-medium text-center ${getStatusColor(
+                        assignment.status
+                      )}`}
+                    >
+                      {assignment.status.charAt(0).toUpperCase() +
+                        assignment.status.slice(1)}
                     </span>
                   </div>
                 </div>

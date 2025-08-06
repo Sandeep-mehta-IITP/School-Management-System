@@ -1,38 +1,47 @@
-"use client"
+"use client";
 
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Settings, Save, Shield, Bell, Database, Palette, Globe, Lock } from 'lucide-react';
-import Card from '../UI/Card';
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  Settings,
+  Save,
+  Shield,
+  Bell,
+  Database,
+  Palette,
+  Globe,
+  Lock,
+} from "lucide-react";
+import Card from "../ui/Card";
 
 const AdminSettings: React.FC = () => {
-  const [activeTab, setActiveTab] = useState('general');
+  const [activeTab, setActiveTab] = useState("general");
   const [settings, setSettings] = useState({
-    schoolName: 'EduManage School',
-    schoolAddress: '123 Education Street, Learning City',
-    schoolPhone: '+1 234-567-8900',
-    schoolEmail: 'info@edumanage.edu',
-    academicYear: '2024-2025',
-    timezone: 'UTC-5',
-    language: 'English',
-    currency: 'USD',
+    schoolName: "EduManage School",
+    schoolAddress: "123 Education Street, Learning City",
+    schoolPhone: "+1 234-567-8900",
+    schoolEmail: "info@edumanage.edu",
+    academicYear: "2024-2025",
+    timezone: "UTC-5",
+    language: "English",
+    currency: "USD",
     enableNotifications: true,
     enableEmailAlerts: true,
     enableSMSAlerts: false,
     maintenanceMode: false,
     autoBackup: true,
-    backupFrequency: 'daily',
-    maxFileSize: '10MB',
-    allowedFileTypes: 'pdf,doc,docx,jpg,png',
-    sessionTimeout: '30',
-    passwordPolicy: 'strong',
-    twoFactorAuth: false
+    backupFrequency: "daily",
+    maxFileSize: "10MB",
+    allowedFileTypes: "pdf,doc,docx,jpg,png",
+    sessionTimeout: "30",
+    passwordPolicy: "strong",
+    twoFactorAuth: false,
   });
 
   const handleSettingChange = (key: string, value: any) => {
-    setSettings(prev => ({
+    setSettings((prev) => ({
       ...prev,
-      [key]: value
+      [key]: value,
     }));
   };
 
@@ -41,29 +50,29 @@ const AdminSettings: React.FC = () => {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.1
-      }
-    }
+        staggerChildren: 0.1,
+      },
+    },
   };
 
   const itemVariants = {
     hidden: { opacity: 0, y: 20 },
-    visible: { 
-      opacity: 1, 
+    visible: {
+      opacity: 1,
       y: 0,
       transition: {
         type: "spring",
-        stiffness: 100
-      }
-    }
+        stiffness: 100,
+      },
+    },
   };
 
   const tabs = [
-    { key: 'general', label: 'General', icon: Settings },
-    { key: 'notifications', label: 'Notifications', icon: Bell },
-    { key: 'security', label: 'Security', icon: Shield },
-    { key: 'system', label: 'System', icon: Database },
-    { key: 'appearance', label: 'Appearance', icon: Palette }
+    { key: "general", label: "General", icon: Settings },
+    { key: "notifications", label: "Notifications", icon: Bell },
+    { key: "security", label: "Security", icon: Shield },
+    { key: "system", label: "System", icon: Database },
+    { key: "appearance", label: "Appearance", icon: Palette },
   ];
 
   return (
@@ -74,8 +83,12 @@ const AdminSettings: React.FC = () => {
       className="space-y-6"
     >
       <motion.div variants={itemVariants} className="text-center">
-        <h1 className="text-3xl font-bold text-gray-800 mb-2">System Settings</h1>
-        <p className="text-gray-600">Configure system preferences and settings</p>
+        <h1 className="text-3xl font-bold text-gray-800 mb-2">
+          System Settings
+        </h1>
+        <p className="text-gray-600">
+          Configure system preferences and settings
+        </p>
       </motion.div>
 
       {/* Tab Navigation */}
@@ -83,7 +96,7 @@ const AdminSettings: React.FC = () => {
         <Card>
           <div className="flex flex-wrap items-center justify-between">
             <div className="flex flex-wrap space-x-1 bg-gray-100 p-1 rounded-lg">
-              {tabs.map(tab => {
+              {tabs.map((tab) => {
                 const Icon = tab.icon;
                 return (
                   <motion.button
@@ -93,8 +106,8 @@ const AdminSettings: React.FC = () => {
                     onClick={() => setActiveTab(tab.key)}
                     className={`flex items-center space-x-2 px-4 py-2 rounded-md text-sm font-medium transition-all ${
                       activeTab === tab.key
-                        ? 'bg-white text-red-600 shadow-sm'
-                        : 'text-gray-600 hover:text-gray-800'
+                        ? "bg-white text-red-600 shadow-sm"
+                        : "text-gray-600 hover:text-gray-800"
                     }`}
                   >
                     <Icon className="w-4 h-4" />
@@ -103,9 +116,12 @@ const AdminSettings: React.FC = () => {
                 );
               })}
             </div>
-            
+
             <motion.button
-              whileHover={{ scale: 1.05, boxShadow: "0 10px 25px rgba(0,0,0,0.1)" }}
+              whileHover={{
+                scale: 1.05,
+                boxShadow: "0 10px 25px rgba(0,0,0,0.1)",
+              }}
               whileTap={{ scale: 0.95 }}
               className="flex items-center space-x-2 px-6 py-3 bg-gradient-to-r from-red-500 to-pink-600 text-white rounded-lg hover:shadow-lg transition-all duration-300"
             >
@@ -118,7 +134,7 @@ const AdminSettings: React.FC = () => {
 
       {/* Settings Content */}
       <AnimatePresence mode="wait">
-        {activeTab === 'general' && (
+        {activeTab === "general" && (
           <motion.div
             key="general"
             initial={{ opacity: 0, x: 20 }}
@@ -126,7 +142,10 @@ const AdminSettings: React.FC = () => {
             exit={{ opacity: 0, x: -20 }}
             transition={{ duration: 0.3 }}
           >
-            <Card title="General Settings" subtitle="Basic school information and configuration">
+            <Card
+              title="General Settings"
+              subtitle="Basic school information and configuration"
+            >
               <div className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <motion.div
@@ -140,7 +159,9 @@ const AdminSettings: React.FC = () => {
                     <input
                       type="text"
                       value={settings.schoolName}
-                      onChange={(e) => handleSettingChange('schoolName', e.target.value)}
+                      onChange={(e) =>
+                        handleSettingChange("schoolName", e.target.value)
+                      }
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all duration-300"
                     />
                   </motion.div>
@@ -155,7 +176,9 @@ const AdminSettings: React.FC = () => {
                     <input
                       type="text"
                       value={settings.academicYear}
-                      onChange={(e) => handleSettingChange('academicYear', e.target.value)}
+                      onChange={(e) =>
+                        handleSettingChange("academicYear", e.target.value)
+                      }
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all duration-300"
                     />
                   </motion.div>
@@ -171,7 +194,9 @@ const AdminSettings: React.FC = () => {
                   </label>
                   <textarea
                     value={settings.schoolAddress}
-                    onChange={(e) => handleSettingChange('schoolAddress', e.target.value)}
+                    onChange={(e) =>
+                      handleSettingChange("schoolAddress", e.target.value)
+                    }
                     rows={3}
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all duration-300"
                   />
@@ -189,7 +214,9 @@ const AdminSettings: React.FC = () => {
                     <input
                       type="tel"
                       value={settings.schoolPhone}
-                      onChange={(e) => handleSettingChange('schoolPhone', e.target.value)}
+                      onChange={(e) =>
+                        handleSettingChange("schoolPhone", e.target.value)
+                      }
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all duration-300"
                     />
                   </motion.div>
@@ -204,7 +231,9 @@ const AdminSettings: React.FC = () => {
                     <input
                       type="email"
                       value={settings.schoolEmail}
-                      onChange={(e) => handleSettingChange('schoolEmail', e.target.value)}
+                      onChange={(e) =>
+                        handleSettingChange("schoolEmail", e.target.value)
+                      }
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all duration-300"
                     />
                   </motion.div>
@@ -221,7 +250,9 @@ const AdminSettings: React.FC = () => {
                     </label>
                     <select
                       value={settings.timezone}
-                      onChange={(e) => handleSettingChange('timezone', e.target.value)}
+                      onChange={(e) =>
+                        handleSettingChange("timezone", e.target.value)
+                      }
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all duration-300"
                     >
                       <option value="UTC-5">UTC-5 (Eastern)</option>
@@ -240,7 +271,9 @@ const AdminSettings: React.FC = () => {
                     </label>
                     <select
                       value={settings.language}
-                      onChange={(e) => handleSettingChange('language', e.target.value)}
+                      onChange={(e) =>
+                        handleSettingChange("language", e.target.value)
+                      }
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all duration-300"
                     >
                       <option value="English">English</option>
@@ -259,7 +292,9 @@ const AdminSettings: React.FC = () => {
                     </label>
                     <select
                       value={settings.currency}
-                      onChange={(e) => handleSettingChange('currency', e.target.value)}
+                      onChange={(e) =>
+                        handleSettingChange("currency", e.target.value)
+                      }
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all duration-300"
                     >
                       <option value="USD">USD ($)</option>
@@ -274,7 +309,7 @@ const AdminSettings: React.FC = () => {
           </motion.div>
         )}
 
-        {activeTab === 'notifications' && (
+        {activeTab === "notifications" && (
           <motion.div
             key="notifications"
             initial={{ opacity: 0, x: 20 }}
@@ -282,27 +317,30 @@ const AdminSettings: React.FC = () => {
             exit={{ opacity: 0, x: -20 }}
             transition={{ duration: 0.3 }}
           >
-            <Card title="Notification Settings" subtitle="Configure system notifications and alerts">
+            <Card
+              title="Notification Settings"
+              subtitle="Configure system notifications and alerts"
+            >
               <div className="space-y-6">
                 {[
                   {
-                    key: 'enableNotifications',
-                    title: 'Enable Notifications',
-                    description: 'Allow system to send notifications to users',
-                    icon: Bell
+                    key: "enableNotifications",
+                    title: "Enable Notifications",
+                    description: "Allow system to send notifications to users",
+                    icon: Bell,
                   },
                   {
-                    key: 'enableEmailAlerts',
-                    title: 'Email Alerts',
-                    description: 'Send important alerts via email',
-                    icon: Globe
+                    key: "enableEmailAlerts",
+                    title: "Email Alerts",
+                    description: "Send important alerts via email",
+                    icon: Globe,
                   },
                   {
-                    key: 'enableSMSAlerts',
-                    title: 'SMS Alerts',
-                    description: 'Send critical alerts via SMS',
-                    icon: Bell
-                  }
+                    key: "enableSMSAlerts",
+                    title: "SMS Alerts",
+                    description: "Send critical alerts via SMS",
+                    icon: Bell,
+                  },
                 ].map((setting, index) => {
                   const Icon = setting.icon;
                   return (
@@ -318,8 +356,12 @@ const AdminSettings: React.FC = () => {
                           <Icon className="w-5 h-5 text-white" />
                         </div>
                         <div>
-                          <h3 className="font-semibold text-gray-800">{setting.title}</h3>
-                          <p className="text-sm text-gray-600">{setting.description}</p>
+                          <h3 className="font-semibold text-gray-800">
+                            {setting.title}
+                          </h3>
+                          <p className="text-sm text-gray-600">
+                            {setting.description}
+                          </p>
                         </div>
                       </div>
                       <motion.label
@@ -328,8 +370,14 @@ const AdminSettings: React.FC = () => {
                       >
                         <input
                           type="checkbox"
-                          checked={settings[setting.key as keyof typeof settings] as boolean}
-                          onChange={(e) => handleSettingChange(setting.key, e.target.checked)}
+                          checked={
+                            settings[
+                              setting.key as keyof typeof settings
+                            ] as boolean
+                          }
+                          onChange={(e) =>
+                            handleSettingChange(setting.key, e.target.checked)
+                          }
                           className="sr-only peer"
                         />
                         <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-red-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-red-600"></div>
@@ -342,7 +390,7 @@ const AdminSettings: React.FC = () => {
           </motion.div>
         )}
 
-        {activeTab === 'security' && (
+        {activeTab === "security" && (
           <motion.div
             key="security"
             initial={{ opacity: 0, x: 20 }}
@@ -350,7 +398,10 @@ const AdminSettings: React.FC = () => {
             exit={{ opacity: 0, x: -20 }}
             transition={{ duration: 0.3 }}
           >
-            <Card title="Security Settings" subtitle="Configure security and access controls">
+            <Card
+              title="Security Settings"
+              subtitle="Configure security and access controls"
+            >
               <div className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <motion.div
@@ -364,7 +415,9 @@ const AdminSettings: React.FC = () => {
                     <input
                       type="number"
                       value={settings.sessionTimeout}
-                      onChange={(e) => handleSettingChange('sessionTimeout', e.target.value)}
+                      onChange={(e) =>
+                        handleSettingChange("sessionTimeout", e.target.value)
+                      }
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all duration-300"
                     />
                   </motion.div>
@@ -378,12 +431,18 @@ const AdminSettings: React.FC = () => {
                     </label>
                     <select
                       value={settings.passwordPolicy}
-                      onChange={(e) => handleSettingChange('passwordPolicy', e.target.value)}
+                      onChange={(e) =>
+                        handleSettingChange("passwordPolicy", e.target.value)
+                      }
                       className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all duration-300"
                     >
                       <option value="weak">Weak (6+ characters)</option>
-                      <option value="medium">Medium (8+ characters, mixed case)</option>
-                      <option value="strong">Strong (12+ characters, mixed case, numbers, symbols)</option>
+                      <option value="medium">
+                        Medium (8+ characters, mixed case)
+                      </option>
+                      <option value="strong">
+                        Strong (12+ characters, mixed case, numbers, symbols)
+                      </option>
                     </select>
                   </motion.div>
                 </div>
@@ -399,8 +458,12 @@ const AdminSettings: React.FC = () => {
                       <Lock className="w-5 h-5 text-white" />
                     </div>
                     <div>
-                      <h3 className="font-semibold text-gray-800">Two-Factor Authentication</h3>
-                      <p className="text-sm text-gray-600">Require 2FA for admin accounts</p>
+                      <h3 className="font-semibold text-gray-800">
+                        Two-Factor Authentication
+                      </h3>
+                      <p className="text-sm text-gray-600">
+                        Require 2FA for admin accounts
+                      </p>
                     </div>
                   </div>
                   <motion.label
@@ -410,7 +473,9 @@ const AdminSettings: React.FC = () => {
                     <input
                       type="checkbox"
                       checked={settings.twoFactorAuth}
-                      onChange={(e) => handleSettingChange('twoFactorAuth', e.target.checked)}
+                      onChange={(e) =>
+                        handleSettingChange("twoFactorAuth", e.target.checked)
+                      }
                       className="sr-only peer"
                     />
                     <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-red-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-red-600"></div>

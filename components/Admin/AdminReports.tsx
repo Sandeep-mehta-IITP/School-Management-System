@@ -1,36 +1,69 @@
-"use client"
+"use client";
 
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { FileText, Download, Calendar, BarChart3, Users, TrendingUp, Filter, Eye, Plus, Settings } from 'lucide-react';
-import Card from '../UI/Card';
-import MetricCard from '../UI/MetricCard';
-import { reports, schoolStats, financialData } from '../../data/dummyData';
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  FileText,
+  Download,
+  Calendar,
+  BarChart3,
+  Users,
+  TrendingUp,
+  Filter,
+  Eye,
+  Plus,
+  Settings,
+} from "lucide-react";
+import Card from "../ui/Card";
+import MetricCard from "../ui/MetricCard";
+import { reports, schoolStats, financialData } from "../../data/dummyData";
 
 const AdminReports: React.FC = () => {
-  const [activeCategory, setActiveCategory] = useState('all');
-  const [selectedPeriod, setSelectedPeriod] = useState('monthly');
+  const [activeCategory, setActiveCategory] = useState("all");
+  const [selectedPeriod, setSelectedPeriod] = useState("monthly");
   const [showGenerateForm, setShowGenerateForm] = useState(false);
 
   const reportCategories = [
-    { key: 'all', label: 'All Reports', count: reports.length },
-    { key: 'academic', label: 'Academic', count: reports.filter(r => r.type === 'academic').length },
-    { key: 'financial', label: 'Financial', count: reports.filter(r => r.type === 'financial').length },
-    { key: 'attendance', label: 'Attendance', count: reports.filter(r => r.type === 'attendance').length },
-    { key: 'performance', label: 'Performance', count: reports.filter(r => r.type === 'performance').length }
+    { key: "all", label: "All Reports", count: reports.length },
+    {
+      key: "academic",
+      label: "Academic",
+      count: reports.filter((r) => r.type === "academic").length,
+    },
+    {
+      key: "financial",
+      label: "Financial",
+      count: reports.filter((r) => r.type === "financial").length,
+    },
+    {
+      key: "attendance",
+      label: "Attendance",
+      count: reports.filter((r) => r.type === "attendance").length,
+    },
+    {
+      key: "performance",
+      label: "Performance",
+      count: reports.filter((r) => r.type === "performance").length,
+    },
   ];
 
-  const filteredReports = activeCategory === 'all' 
-    ? reports 
-    : reports.filter(report => report.type === activeCategory);
+  const filteredReports =
+    activeCategory === "all"
+      ? reports
+      : reports.filter((report) => report.type === activeCategory);
 
   const getTypeColor = (type: string) => {
     switch (type) {
-      case 'academic': return 'bg-blue-100 text-blue-800 border-blue-200';
-      case 'attendance': return 'bg-green-100 text-green-800 border-green-200';
-      case 'financial': return 'bg-yellow-100 text-yellow-800 border-yellow-200';
-      case 'performance': return 'bg-purple-100 text-purple-800 border-purple-200';
-      default: return 'bg-gray-100 text-gray-800 border-gray-200';
+      case "academic":
+        return "bg-blue-100 text-blue-800 border-blue-200";
+      case "attendance":
+        return "bg-green-100 text-green-800 border-green-200";
+      case "financial":
+        return "bg-yellow-100 text-yellow-800 border-yellow-200";
+      case "performance":
+        return "bg-purple-100 text-purple-800 border-purple-200";
+      default:
+        return "bg-gray-100 text-gray-800 border-gray-200";
     }
   };
 
@@ -39,21 +72,21 @@ const AdminReports: React.FC = () => {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.1
-      }
-    }
+        staggerChildren: 0.1,
+      },
+    },
   };
 
   const itemVariants = {
     hidden: { opacity: 0, y: 20 },
-    visible: { 
-      opacity: 1, 
+    visible: {
+      opacity: 1,
       y: 0,
       transition: {
         type: "spring",
-        stiffness: 100
-      }
-    }
+        stiffness: 100,
+      },
+    },
   };
 
   return (
@@ -64,8 +97,12 @@ const AdminReports: React.FC = () => {
       className="space-y-6"
     >
       <motion.div variants={itemVariants} className="text-center">
-        <h1 className="text-3xl font-bold text-gray-800 mb-2">System Reports</h1>
-        <p className="text-gray-600">Generate and manage comprehensive system reports</p>
+        <h1 className="text-3xl font-bold text-gray-800 mb-2">
+          System Reports
+        </h1>
+        <p className="text-gray-600">
+          Generate and manage comprehensive system reports
+        </p>
       </motion.div>
 
       {/* Report Metrics */}
@@ -81,7 +118,12 @@ const AdminReports: React.FC = () => {
         />
         <MetricCard
           title="This Month"
-          value={reports.filter(r => new Date(r.generatedDate).getMonth() === new Date().getMonth()).length}
+          value={
+            reports.filter(
+              (r) =>
+                new Date(r.generatedDate).getMonth() === new Date().getMonth()
+            ).length
+          }
           icon={Calendar}
           color="blue"
         />
@@ -101,7 +143,10 @@ const AdminReports: React.FC = () => {
 
       {/* Quick Analytics Dashboard */}
       <motion.div variants={itemVariants}>
-        <Card title="System Analytics Overview" subtitle="Key performance indicators">
+        <Card
+          title="System Analytics Overview"
+          subtitle="Key performance indicators"
+        >
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             <motion.div
               whileHover={{ scale: 1.05, rotate: 1 }}
@@ -113,7 +158,9 @@ const AdminReports: React.FC = () => {
                 </div>
                 <div>
                   <p className="text-sm text-blue-600">Active Users</p>
-                  <p className="text-2xl font-bold text-blue-800">{schoolStats.totalStudents + schoolStats.totalTeachers}</p>
+                  <p className="text-2xl font-bold text-blue-800">
+                    {schoolStats.totalStudents + schoolStats.totalTeachers}
+                  </p>
                   <p className="text-xs text-blue-500">+12% from last month</p>
                 </div>
               </div>
@@ -145,7 +192,9 @@ const AdminReports: React.FC = () => {
                 </div>
                 <div>
                   <p className="text-sm text-yellow-600">Revenue</p>
-                  <p className="text-2xl font-bold text-yellow-800">${financialData.monthlyRevenue[0].amount.toLocaleString()}</p>
+                  <p className="text-2xl font-bold text-yellow-800">
+                    ${financialData.monthlyRevenue[0].amount.toLocaleString()}
+                  </p>
                   <p className="text-xs text-yellow-500">+8% from last month</p>
                 </div>
               </div>
@@ -175,7 +224,7 @@ const AdminReports: React.FC = () => {
         <Card>
           <div className="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0">
             <div className="flex flex-wrap items-center gap-2">
-              {reportCategories.map(category => (
+              {reportCategories.map((category) => (
                 <motion.button
                   key={category.key}
                   whileHover={{ scale: 1.05 }}
@@ -183,24 +232,26 @@ const AdminReports: React.FC = () => {
                   onClick={() => setActiveCategory(category.key)}
                   className={`flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${
                     activeCategory === category.key
-                      ? 'bg-red-600 text-white shadow-lg'
-                      : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                      ? "bg-red-600 text-white shadow-lg"
+                      : "bg-gray-100 text-gray-600 hover:bg-gray-200"
                   }`}
                 >
                   <span>{category.label}</span>
-                  <span className={`px-2 py-1 rounded-full text-xs ${
-                    activeCategory === category.key
-                      ? 'bg-white/20 text-white'
-                      : 'bg-gray-200 text-gray-600'
-                  }`}>
+                  <span
+                    className={`px-2 py-1 rounded-full text-xs ${
+                      activeCategory === category.key
+                        ? "bg-white/20 text-white"
+                        : "bg-gray-200 text-gray-600"
+                    }`}
+                  >
                     {category.count}
                   </span>
                 </motion.button>
               ))}
             </div>
-            
+
             <div className="flex items-center space-x-3">
-              <select 
+              <select
                 value={selectedPeriod}
                 onChange={(e) => setSelectedPeriod(e.target.value)}
                 className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent"
@@ -210,9 +261,12 @@ const AdminReports: React.FC = () => {
                 <option value="quarterly">Quarterly</option>
                 <option value="yearly">Yearly</option>
               </select>
-              
+
               <motion.button
-                whileHover={{ scale: 1.05, boxShadow: "0 10px 25px rgba(0,0,0,0.1)" }}
+                whileHover={{
+                  scale: 1.05,
+                  boxShadow: "0 10px 25px rgba(0,0,0,0.1)",
+                }}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => setShowGenerateForm(true)}
                 className="flex items-center space-x-2 px-6 py-3 bg-gradient-to-r from-red-500 to-pink-600 text-white rounded-lg hover:shadow-lg transition-all duration-300"
@@ -234,21 +288,21 @@ const AdminReports: React.FC = () => {
               initial={{ opacity: 0, x: -20, scale: 0.95 }}
               animate={{ opacity: 1, x: 0, scale: 1 }}
               exit={{ opacity: 0, x: 20, scale: 0.95 }}
-              transition={{ 
+              transition={{
                 delay: index * 0.1,
                 type: "spring",
-                stiffness: 100
+                stiffness: 100,
               }}
-              whileHover={{ 
-                scale: 1.02, 
+              whileHover={{
+                scale: 1.02,
                 boxShadow: "0 10px 25px rgba(0,0,0,0.1)",
-                transition: { duration: 0.2 }
+                transition: { duration: 0.2 },
               }}
             >
               <Card>
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-4">
-                    <motion.div 
+                    <motion.div
                       whileHover={{ rotate: 360 }}
                       transition={{ duration: 0.5 }}
                       className="w-12 h-12 bg-gradient-to-br from-red-500 to-pink-600 rounded-lg flex items-center justify-center"
@@ -256,7 +310,9 @@ const AdminReports: React.FC = () => {
                       <FileText className="w-6 h-6 text-white" />
                     </motion.div>
                     <div>
-                      <h3 className="text-lg font-semibold text-gray-800">{report.title}</h3>
+                      <h3 className="text-lg font-semibold text-gray-800">
+                        {report.title}
+                      </h3>
                       <div className="flex items-center space-x-4 mt-1">
                         <div className="flex items-center text-sm text-gray-600">
                           <Calendar className="w-4 h-4 mr-1" />
@@ -266,16 +322,23 @@ const AdminReports: React.FC = () => {
                           <Users className="w-4 h-4 mr-1" />
                           Generated by {report.generatedBy}
                         </div>
-                        <span className="text-sm text-gray-500">{report.size}</span>
+                        <span className="text-sm text-gray-500">
+                          {report.size}
+                        </span>
                       </div>
                     </div>
                   </div>
-                  
+
                   <div className="flex items-center space-x-4">
-                    <span className={`px-3 py-1 rounded-full text-sm font-medium border ${getTypeColor(report.type)}`}>
-                      {report.type.charAt(0).toUpperCase() + report.type.slice(1)}
+                    <span
+                      className={`px-3 py-1 rounded-full text-sm font-medium border ${getTypeColor(
+                        report.type
+                      )}`}
+                    >
+                      {report.type.charAt(0).toUpperCase() +
+                        report.type.slice(1)}
                     </span>
-                    
+
                     <div className="flex items-center space-x-2">
                       <motion.button
                         whileHover={{ scale: 1.1, rotate: 5 }}
@@ -285,7 +348,7 @@ const AdminReports: React.FC = () => {
                         <Eye className="w-4 h-4" />
                         <span>View</span>
                       </motion.button>
-                      
+
                       <motion.button
                         whileHover={{ scale: 1.1, rotate: -5 }}
                         whileTap={{ scale: 0.9 }}
@@ -305,61 +368,65 @@ const AdminReports: React.FC = () => {
 
       {/* Report Templates */}
       <motion.div variants={itemVariants}>
-        <Card title="Report Templates" subtitle="Quick generate reports using pre-built templates">
+        <Card
+          title="Report Templates"
+          subtitle="Quick generate reports using pre-built templates"
+        >
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
-              { 
-                title: 'System Usage Report', 
-                description: 'Comprehensive system usage and performance metrics',
+              {
+                title: "System Usage Report",
+                description:
+                  "Comprehensive system usage and performance metrics",
                 icon: BarChart3,
-                color: 'from-blue-500 to-indigo-600',
-                type: 'system'
+                color: "from-blue-500 to-indigo-600",
+                type: "system",
               },
-              { 
-                title: 'User Activity Report', 
-                description: 'Detailed user engagement and activity analysis',
+              {
+                title: "User Activity Report",
+                description: "Detailed user engagement and activity analysis",
                 icon: Users,
-                color: 'from-green-500 to-emerald-600',
-                type: 'activity'
+                color: "from-green-500 to-emerald-600",
+                type: "activity",
               },
-              { 
-                title: 'Financial Summary', 
-                description: 'Revenue, expenses and financial performance',
+              {
+                title: "Financial Summary",
+                description: "Revenue, expenses and financial performance",
                 icon: TrendingUp,
-                color: 'from-yellow-500 to-orange-600',
-                type: 'financial'
+                color: "from-yellow-500 to-orange-600",
+                type: "financial",
               },
-              { 
-                title: 'Security Audit', 
-                description: 'System security and access control analysis',
+              {
+                title: "Security Audit",
+                description: "System security and access control analysis",
                 icon: FileText,
-                color: 'from-red-500 to-pink-600',
-                type: 'security'
+                color: "from-red-500 to-pink-600",
+                type: "security",
               },
-              { 
-                title: 'Data Backup Report', 
-                description: 'Backup status and data integrity verification',
+              {
+                title: "Data Backup Report",
+                description: "Backup status and data integrity verification",
                 icon: Settings,
-                color: 'from-purple-500 to-indigo-600',
-                type: 'backup'
+                color: "from-purple-500 to-indigo-600",
+                type: "backup",
               },
-              { 
-                title: 'Performance Analytics', 
-                description: 'System performance and optimization insights',
+              {
+                title: "Performance Analytics",
+                description: "System performance and optimization insights",
                 icon: TrendingUp,
-                color: 'from-teal-500 to-cyan-600',
-                type: 'performance'
-              }
+                color: "from-teal-500 to-cyan-600",
+                type: "performance",
+              },
             ].map((template, index) => (
               <motion.div
                 key={template.title}
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.8 + index * 0.1 }}
-                whileHover={{ 
-                  scale: 1.05, 
+                whileHover={{
+                  scale: 1.05,
                   boxShadow: "0 20px 40px rgba(0,0,0,0.1)",
-                  transition: { duration: 0.3 }
+                  transition: { duration: 0.3 },
                 }}
                 className="p-6 bg-gradient-to-br from-gray-50 to-gray-100 rounded-xl border border-gray-200 cursor-pointer hover:border-red-300 transition-all duration-300"
               >
@@ -370,8 +437,12 @@ const AdminReports: React.FC = () => {
                   >
                     <template.icon className="w-8 h-8 text-white" />
                   </motion.div>
-                  <h3 className="text-lg font-semibold text-gray-800 mb-2">{template.title}</h3>
-                  <p className="text-sm text-gray-600 mb-4">{template.description}</p>
+                  <h3 className="text-lg font-semibold text-gray-800 mb-2">
+                    {template.title}
+                  </h3>
+                  <p className="text-sm text-gray-600 mb-4">
+                    {template.description}
+                  </p>
                   <motion.button
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
@@ -429,7 +500,7 @@ const AdminReports: React.FC = () => {
                     </select>
                   </motion.div>
                 </div>
-                
+
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   <motion.div
                     initial={{ opacity: 0, y: 20 }}
@@ -479,7 +550,7 @@ const AdminReports: React.FC = () => {
                     </select>
                   </motion.div>
                 </div>
-                
+
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -494,7 +565,7 @@ const AdminReports: React.FC = () => {
                     placeholder="Enter report description and requirements..."
                   ></textarea>
                 </motion.div>
-                
+
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}

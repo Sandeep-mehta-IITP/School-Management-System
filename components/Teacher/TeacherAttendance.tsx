@@ -1,34 +1,56 @@
-"use client"
+"use client";
 
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Calendar, Users, CheckCircle, XCircle, Clock, Save } from 'lucide-react';
-import Card from '../UI/Card';
-import MetricCard from '../UI/MetricCard';
-import { classes, students } from '../../data/dummyData';
+import React, { useState } from "react";
+import { motion } from "framer-motion";
+import {
+  Calendar,
+  Users,
+  CheckCircle,
+  XCircle,
+  Clock,
+  Save,
+} from "lucide-react";
+import Card from "../ui/Card";
+import MetricCard from "../ui/MetricCard";
+import { classes, students } from "../../data/dummyData";
 
 const TeacherAttendance: React.FC = () => {
   const [selectedClass, setSelectedClass] = useState(classes[0]);
-  const [selectedDate, setSelectedDate] = useState(new Date().toISOString().split('T')[0]);
-  const [attendanceData, setAttendanceData] = useState<{[key: number]: 'present' | 'absent' | 'late'}>({});
+  const [selectedDate, setSelectedDate] = useState(
+    new Date().toISOString().split("T")[0]
+  );
+  const [attendanceData, setAttendanceData] = useState<{
+    [key: number]: "present" | "absent" | "late";
+  }>({});
 
-  const classStudents = students.filter(student => 
-    student.class === selectedClass.name && student.section === selectedClass.section
+  const classStudents = students.filter(
+    (student) =>
+      student.class === selectedClass.name &&
+      student.section === selectedClass.section
   );
 
-  const handleAttendanceChange = (studentId: number, status: 'present' | 'absent' | 'late') => {
-    setAttendanceData(prev => ({
+  const handleAttendanceChange = (
+    studentId: number,
+    status: "present" | "absent" | "late"
+  ) => {
+    setAttendanceData((prev) => ({
       ...prev,
-      [studentId]: status
+      [studentId]: status,
     }));
   };
 
   const getAttendanceStats = () => {
     const total = classStudents.length;
-    const present = Object.values(attendanceData).filter(status => status === 'present').length;
-    const absent = Object.values(attendanceData).filter(status => status === 'absent').length;
-    const late = Object.values(attendanceData).filter(status => status === 'late').length;
-    
+    const present = Object.values(attendanceData).filter(
+      (status) => status === "present"
+    ).length;
+    const absent = Object.values(attendanceData).filter(
+      (status) => status === "absent"
+    ).length;
+    const late = Object.values(attendanceData).filter(
+      (status) => status === "late"
+    ).length;
+
     return { total, present, absent, late };
   };
 
@@ -41,8 +63,12 @@ const TeacherAttendance: React.FC = () => {
         animate={{ opacity: 1, y: 0 }}
         className="text-center"
       >
-        <h1 className="text-3xl font-bold text-gray-800 mb-2">Mark Attendance</h1>
-        <p className="text-gray-600">Record daily attendance for your classes</p>
+        <h1 className="text-3xl font-bold text-gray-800 mb-2">
+          Mark Attendance
+        </h1>
+        <p className="text-gray-600">
+          Record daily attendance for your classes
+        </p>
       </motion.div>
 
       {/* Attendance Stats */}
@@ -96,16 +122,20 @@ const TeacherAttendance: React.FC = () => {
                   onClick={() => setSelectedClass(classItem)}
                   className={`w-full p-3 rounded-lg text-left transition-all duration-300 ${
                     selectedClass.id === classItem.id
-                      ? 'bg-gradient-to-r from-green-500 to-emerald-600 text-white shadow-lg'
-                      : 'bg-gray-50 hover:bg-gray-100 hover:shadow-md'
+                      ? "bg-gradient-to-r from-green-500 to-emerald-600 text-white shadow-lg"
+                      : "bg-gray-50 hover:bg-gray-100 hover:shadow-md"
                   }`}
                 >
                   <div className="font-semibold">
                     {classItem.name} - {classItem.section}
                   </div>
-                  <div className={`text-sm ${
-                    selectedClass.id === classItem.id ? 'text-green-100' : 'text-gray-600'
-                  }`}>
+                  <div
+                    className={`text-sm ${
+                      selectedClass.id === classItem.id
+                        ? "text-green-100"
+                        : "text-gray-600"
+                    }`}
+                  >
                     {classItem.students} students
                   </div>
                 </motion.button>
@@ -133,9 +163,11 @@ const TeacherAttendance: React.FC = () => {
           transition={{ delay: 0.4 }}
           className="lg:col-span-3"
         >
-          <Card 
+          <Card
             title={`${selectedClass.name} - Section ${selectedClass.section}`}
-            subtitle={`Mark attendance for ${new Date(selectedDate).toLocaleDateString()}`}
+            subtitle={`Mark attendance for ${new Date(
+              selectedDate
+            ).toLocaleDateString()}`}
             action={
               <button className="flex items-center space-x-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors">
                 <Save className="w-4 h-4" />
@@ -159,22 +191,43 @@ const TeacherAttendance: React.FC = () => {
                       className="w-12 h-12 rounded-full border-2 border-gray-200"
                     />
                     <div>
-                      <h4 className="font-semibold text-gray-800">{student.name}</h4>
-                      <p className="text-sm text-gray-600">Roll No: {student.rollNo}</p>
+                      <h4 className="font-semibold text-gray-800">
+                        {student.name}
+                      </h4>
+                      <p className="text-sm text-gray-600">
+                        Roll No: {student.rollNo}
+                      </p>
                     </div>
                   </div>
 
                   <div className="flex items-center space-x-2">
                     {[
-                      { status: 'present', label: 'Present', color: 'green', icon: CheckCircle },
-                      { status: 'absent', label: 'Absent', color: 'red', icon: XCircle },
-                      { status: 'late', label: 'Late', color: 'yellow', icon: Clock }
+                      {
+                        status: "present",
+                        label: "Present",
+                        color: "green",
+                        icon: CheckCircle,
+                      },
+                      {
+                        status: "absent",
+                        label: "Absent",
+                        color: "red",
+                        icon: XCircle,
+                      },
+                      {
+                        status: "late",
+                        label: "Late",
+                        color: "yellow",
+                        icon: Clock,
+                      },
                     ].map(({ status, label, color, icon: Icon }) => (
                       <motion.button
                         key={status}
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
-                        onClick={() => handleAttendanceChange(student.id, status as any)}
+                        onClick={() =>
+                          handleAttendanceChange(student.id, status as any)
+                        }
                         className={`flex items-center space-x-2 px-3 py-2 rounded-lg transition-all duration-300 ${
                           attendanceData[student.id] === status
                             ? `bg-${color}-500 text-white shadow-lg`
@@ -193,14 +246,15 @@ const TeacherAttendance: React.FC = () => {
             {/* Quick Actions */}
             <div className="mt-6 flex items-center justify-between p-4 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border border-blue-200">
               <div className="text-sm text-blue-700">
-                <strong>Quick Actions:</strong> Mark all students as present or absent
+                <strong>Quick Actions:</strong> Mark all students as present or
+                absent
               </div>
               <div className="flex space-x-2">
                 <button
                   onClick={() => {
-                    const newData: {[key: number]: 'present'} = {};
-                    classStudents.forEach(student => {
-                      newData[student.id] = 'present';
+                    const newData: { [key: number]: "present" } = {};
+                    classStudents.forEach((student) => {
+                      newData[student.id] = "present";
                     });
                     setAttendanceData(newData);
                   }}
@@ -210,9 +264,9 @@ const TeacherAttendance: React.FC = () => {
                 </button>
                 <button
                   onClick={() => {
-                    const newData: {[key: number]: 'absent'} = {};
-                    classStudents.forEach(student => {
-                      newData[student.id] = 'absent';
+                    const newData: { [key: number]: "absent" } = {};
+                    classStudents.forEach((student) => {
+                      newData[student.id] = "absent";
                     });
                     setAttendanceData(newData);
                   }}

@@ -1,38 +1,67 @@
-'use client'
+"use client";
 
-import React, { useState } from 'react'
-import { motion } from 'framer-motion'
-import { useAuth } from '@/contexts/AuthContext'
-import { Eye, EyeOff, Mail, Lock, GraduationCap, Users, Shield, Settings } from 'lucide-react'
+import React, { useState } from "react";
+import { motion } from "framer-motion";
+import { useAuth } from "@/contexts/AuthContext";
+import {
+  Eye,
+  EyeOff,
+  Mail,
+  Lock,
+  GraduationCap,
+  Users,
+  Shield,
+  Settings,
+} from "lucide-react";
 
 const Login: React.FC = () => {
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const [showPassword, setShowPassword] = useState(false)
-  const [error, setError] = useState('')
-  const [isLoading, setIsLoading] = useState(false)
-  const { login } = useAuth()
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const { login } = useAuth();
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setError('')
-    setIsLoading(true)
+    e.preventDefault();
+    setError("");
+    setIsLoading(true);
 
-    const success = await login(email, password)
-    
+    const success = await login(email, password);
+
     if (!success) {
-      setError('Invalid email or password')
+      setError("Invalid email or password");
     }
-    
-    setIsLoading(false)
-  }
+
+    setIsLoading(false);
+  };
 
   const demoAccounts = [
-    { role: 'Student', email: 'student@school.com', icon: GraduationCap, color: 'from-blue-500 to-indigo-600' },
-    { role: 'Teacher', email: 'teacher@school.com', icon: Users, color: 'from-green-500 to-emerald-600' },
-    { role: 'Principal', email: 'principal@school.com', icon: Shield, color: 'from-purple-500 to-indigo-600' },
-    { role: 'Admin', email: 'admin@school.com', icon: Settings, color: 'from-red-500 to-pink-600' }
-  ]
+    {
+      role: "Student",
+      email: "student@school.com",
+      icon: GraduationCap,
+      color: "from-blue-500 to-indigo-600",
+    },
+    {
+      role: "Teacher",
+      email: "teacher@school.com",
+      icon: Users,
+      color: "from-green-500 to-emerald-600",
+    },
+    {
+      role: "Principal",
+      email: "principal@school.com",
+      icon: Shield,
+      color: "from-purple-500 to-indigo-600",
+    },
+    {
+      role: "Admin",
+      email: "admin@school.com",
+      icon: Settings,
+      color: "from-red-500 to-pink-600",
+    },
+  ];
 
   return (
     <div className="min-h-screen flex">
@@ -92,7 +121,10 @@ const Login: React.FC = () => {
 
             <div className="space-y-4">
               <div>
-                <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
+                <label
+                  htmlFor="email"
+                  className="block text-sm font-medium text-gray-700 mb-2"
+                >
                   Email Address
                 </label>
                 <div className="relative">
@@ -113,7 +145,10 @@ const Login: React.FC = () => {
               </div>
 
               <div>
-                <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
+                <label
+                  htmlFor="password"
+                  className="block text-sm font-medium text-gray-700 mb-2"
+                >
                   Password
                 </label>
                 <div className="relative">
@@ -123,7 +158,7 @@ const Login: React.FC = () => {
                   <input
                     id="password"
                     name="password"
-                    type={showPassword ? 'text' : 'password'}
+                    type={showPassword ? "text" : "password"}
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
@@ -155,7 +190,7 @@ const Login: React.FC = () => {
               {isLoading ? (
                 <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
               ) : (
-                'Sign In'
+                "Sign In"
               )}
             </motion.button>
           </motion.form>
@@ -172,13 +207,15 @@ const Login: React.FC = () => {
                 <div className="w-full border-t border-gray-300" />
               </div>
               <div className="relative flex justify-center text-sm">
-                <span className="px-2 bg-white text-gray-500">Demo Accounts</span>
+                <span className="px-2 bg-white text-gray-500">
+                  Demo Accounts
+                </span>
               </div>
             </div>
 
             <div className="mt-6 grid grid-cols-2 gap-3">
               {demoAccounts.map((account, index) => {
-                const Icon = account.icon
+                const Icon = account.icon;
                 return (
                   <motion.button
                     key={account.role}
@@ -188,17 +225,21 @@ const Login: React.FC = () => {
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                     onClick={() => {
-                      setEmail(account.email)
-                      setPassword('password')
+                      setEmail(account.email);
+                      setPassword("password");
                     }}
                     className="flex flex-col items-center p-3 border border-gray-200 rounded-lg hover:border-gray-300 hover:shadow-md transition-all duration-200"
                   >
-                    <div className={`w-8 h-8 bg-gradient-to-br ${account.color} rounded-lg flex items-center justify-center mb-2`}>
+                    <div
+                      className={`w-8 h-8 bg-gradient-to-br ${account.color} rounded-lg flex items-center justify-center mb-2`}
+                    >
                       <Icon className="h-4 w-4 text-white" />
                     </div>
-                    <span className="text-xs font-medium text-gray-700">{account.role}</span>
+                    <span className="text-xs font-medium text-gray-700">
+                      {account.role}
+                    </span>
                   </motion.button>
-                )
+                );
               })}
             </div>
             <p className="text-xs text-gray-500 text-center mt-3">
@@ -236,7 +277,8 @@ const Login: React.FC = () => {
               transition={{ delay: 0.5 }}
               className="text-xl text-blue-100 mb-8 max-w-md mx-auto"
             >
-              Streamline your educational institution with our comprehensive management system
+              Streamline your educational institution with our comprehensive
+              management system
             </motion.p>
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -245,12 +287,12 @@ const Login: React.FC = () => {
               className="grid grid-cols-2 gap-6 max-w-sm mx-auto"
             >
               {[
-                { icon: Users, label: '1000+ Students' },
-                { icon: GraduationCap, label: '50+ Teachers' },
-                { icon: Shield, label: 'Secure System' },
-                { icon: Settings, label: 'Easy Management' }
+                { icon: Users, label: "1000+ Students" },
+                { icon: GraduationCap, label: "50+ Teachers" },
+                { icon: Shield, label: "Secure System" },
+                { icon: Settings, label: "Easy Management" },
               ].map((feature, index) => {
-                const Icon = feature.icon
+                const Icon = feature.icon;
                 return (
                   <motion.div
                     key={feature.label}
@@ -264,14 +306,14 @@ const Login: React.FC = () => {
                     </div>
                     <p className="text-sm text-blue-100">{feature.label}</p>
                   </motion.div>
-                )
+                );
               })}
             </motion.div>
           </motion.div>
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default Login
+export default Login;

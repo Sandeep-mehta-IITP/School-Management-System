@@ -1,10 +1,19 @@
-"use client"
+"use client";
 
-import React from 'react';
-import { motion } from 'framer-motion';
-import { User, Mail, Phone, Calendar, MapPin, GraduationCap, Award, Briefcase } from 'lucide-react';
-import Card from '../UI/Card';
-import { useAuth } from '../../contexts/AuthContext';
+import React from "react";
+import { motion } from "framer-motion";
+import {
+  User,
+  Mail,
+  Phone,
+  Calendar,
+  MapPin,
+  GraduationCap,
+  Award,
+  Briefcase,
+} from "lucide-react";
+import Card from "../ui/Card";
+import { useAuth } from "../../contexts/AuthContext";
 
 const PrincipalProfile: React.FC = () => {
   const { user } = useAuth();
@@ -17,25 +26,49 @@ const PrincipalProfile: React.FC = () => {
         { label: "Email", value: user?.email, icon: Mail },
         { label: "Phone", value: user?.phone, icon: Phone },
         { label: "Address", value: user?.address, icon: MapPin },
-        { label: "Employee ID", value: user?.employeeId, icon: Briefcase }
-      ]
+        { label: "Employee ID", value: user?.employeeId, icon: Briefcase },
+      ],
     },
     {
       title: "Professional Information",
       items: [
         { label: "Position", value: "Principal", icon: Award },
-        { label: "Qualification", value: user?.qualification, icon: GraduationCap },
+        {
+          label: "Qualification",
+          value: user?.qualification,
+          icon: GraduationCap,
+        },
         { label: "Experience", value: user?.experience, icon: Calendar },
-        { label: "Joining Date", value: new Date(user?.joiningDate).toLocaleDateString(), icon: Calendar }
-      ]
-    }
+        {
+          label: "Joining Date",
+          value: new Date(user?.joiningDate).toLocaleDateString(),
+          icon: Calendar,
+        },
+      ],
+    },
   ];
 
   const achievements = [
-    { title: "Excellence in Education Award", year: "2023", organization: "State Education Board" },
-    { title: "Best Principal Award", year: "2022", organization: "District Education Office" },
-    { title: "Leadership Excellence", year: "2021", organization: "Educational Leadership Council" },
-    { title: "School Improvement Award", year: "2020", organization: "Ministry of Education" }
+    {
+      title: "Excellence in Education Award",
+      year: "2023",
+      organization: "State Education Board",
+    },
+    {
+      title: "Best Principal Award",
+      year: "2022",
+      organization: "District Education Office",
+    },
+    {
+      title: "Leadership Excellence",
+      year: "2021",
+      organization: "Educational Leadership Council",
+    },
+    {
+      title: "School Improvement Award",
+      year: "2020",
+      organization: "Ministry of Education",
+    },
   ];
 
   return (
@@ -45,8 +78,12 @@ const PrincipalProfile: React.FC = () => {
         animate={{ opacity: 1, y: 0 }}
         className="text-center"
       >
-        <h1 className="text-3xl font-bold text-gray-800 mb-2">Principal Profile</h1>
-        <p className="text-gray-600">Manage your professional information and achievements</p>
+        <h1 className="text-3xl font-bold text-gray-800 mb-2">
+          Principal Profile
+        </h1>
+        <p className="text-gray-600">
+          Manage your professional information and achievements
+        </p>
       </motion.div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -66,13 +103,19 @@ const PrincipalProfile: React.FC = () => {
                 alt={user?.name}
                 className="w-32 h-32 rounded-full mx-auto mb-4 border-4 border-purple-200"
               />
-              <h3 className="text-xl font-semibold text-gray-800 mb-1">{user?.name}</h3>
+              <h3 className="text-xl font-semibold text-gray-800 mb-1">
+                {user?.name}
+              </h3>
               <p className="text-purple-600 font-medium">Principal</p>
               <p className="text-gray-600">{user?.qualification}</p>
-              <p className="text-sm text-gray-500 mt-2">{user?.experience} Experience</p>
-              
+              <p className="text-sm text-gray-500 mt-2">
+                {user?.experience} Experience
+              </p>
+
               <div className="mt-4 p-4 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border border-purple-200">
-                <h4 className="font-semibold text-purple-800 mb-2">Leadership Stats</h4>
+                <h4 className="font-semibold text-purple-800 mb-2">
+                  Leadership Stats
+                </h4>
                 <div className="grid grid-cols-2 gap-4 text-sm">
                   <div className="text-center">
                     <div className="font-bold text-purple-700">15+</div>
@@ -122,7 +165,9 @@ const PrincipalProfile: React.FC = () => {
                         </div>
                         <div>
                           <p className="text-sm text-gray-600">{item.label}</p>
-                          <p className="font-medium text-gray-800">{item.value}</p>
+                          <p className="font-medium text-gray-800">
+                            {item.value}
+                          </p>
                         </div>
                       </motion.div>
                     );
@@ -140,7 +185,10 @@ const PrincipalProfile: React.FC = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.5 }}
       >
-        <Card title="Awards & Achievements" subtitle="Recognition for excellence in educational leadership">
+        <Card
+          title="Awards & Achievements"
+          subtitle="Recognition for excellence in educational leadership"
+        >
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {achievements.map((achievement, index) => (
               <motion.div
@@ -154,9 +202,15 @@ const PrincipalProfile: React.FC = () => {
                   <Award className="w-6 h-6 text-white" />
                 </div>
                 <div>
-                  <h4 className="font-semibold text-gray-800">{achievement.title}</h4>
-                  <p className="text-sm text-gray-600">{achievement.organization}</p>
-                  <p className="text-xs text-yellow-600 font-medium">{achievement.year}</p>
+                  <h4 className="font-semibold text-gray-800">
+                    {achievement.title}
+                  </h4>
+                  <p className="text-sm text-gray-600">
+                    {achievement.organization}
+                  </p>
+                  <p className="text-xs text-yellow-600 font-medium">
+                    {achievement.year}
+                  </p>
                 </div>
               </motion.div>
             ))}

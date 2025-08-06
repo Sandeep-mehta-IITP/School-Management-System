@@ -1,10 +1,19 @@
-"use client"
+"use client";
 
-import React from 'react';
-import { motion } from 'framer-motion';
-import { User, Mail, Phone, Calendar, MapPin, GraduationCap, Award, Briefcase } from 'lucide-react';
-import Card from '../UI/Card';
-import { useAuth } from '../../contexts/AuthContext';
+import React from "react";
+import { motion } from "framer-motion";
+import {
+  User,
+  Mail,
+  Phone,
+  Calendar,
+  MapPin,
+  GraduationCap,
+  Award,
+  Briefcase,
+} from "lucide-react";
+import Card from "../ui/Card";
+import { useAuth } from "../../contexts/AuthContext";
 
 const TeacherProfile: React.FC = () => {
   const { user } = useAuth();
@@ -17,8 +26,8 @@ const TeacherProfile: React.FC = () => {
         { label: "Email", value: user?.email, icon: Mail },
         { label: "Phone", value: user?.phone, icon: Phone },
         { label: "Address", value: user?.address, icon: MapPin },
-        { label: "Employee ID", value: user?.employeeId, icon: Briefcase }
-      ]
+        { label: "Employee ID", value: user?.employeeId, icon: Briefcase },
+      ],
     },
     {
       title: "Professional Information",
@@ -26,11 +35,19 @@ const TeacherProfile: React.FC = () => {
         { label: "Designation", value: user?.designation, icon: Award },
         { label: "Department", value: user?.department, icon: GraduationCap },
         { label: "Experience", value: user?.experience, icon: Calendar },
-        { label: "Qualification", value: user?.qualification, icon: GraduationCap },
-        { label: "Joining Date", value: new Date(user?.joiningDate).toLocaleDateString(), icon: Calendar },
-        { label: "Salary", value: user?.salary, icon: Briefcase }
-      ]
-    }
+        {
+          label: "Qualification",
+          value: user?.qualification,
+          icon: GraduationCap,
+        },
+        {
+          label: "Joining Date",
+          value: new Date(user?.joiningDate).toLocaleDateString(),
+          icon: Calendar,
+        },
+        { label: "Salary", value: user?.salary, icon: Briefcase },
+      ],
+    },
   ];
 
   return (
@@ -40,7 +57,9 @@ const TeacherProfile: React.FC = () => {
         animate={{ opacity: 1, y: 0 }}
         className="text-center"
       >
-        <h1 className="text-3xl font-bold text-gray-800 mb-2">Teacher Profile</h1>
+        <h1 className="text-3xl font-bold text-gray-800 mb-2">
+          Teacher Profile
+        </h1>
         <p className="text-gray-600">Manage your professional information</p>
       </motion.div>
 
@@ -61,13 +80,19 @@ const TeacherProfile: React.FC = () => {
                 alt={user?.name}
                 className="w-32 h-32 rounded-full mx-auto mb-4 border-4 border-green-200"
               />
-              <h3 className="text-xl font-semibold text-gray-800 mb-1">{user?.name}</h3>
+              <h3 className="text-xl font-semibold text-gray-800 mb-1">
+                {user?.name}
+              </h3>
               <p className="text-green-600 font-medium">{user?.designation}</p>
               <p className="text-gray-600">{user?.department} Department</p>
-              <p className="text-sm text-gray-500 mt-2">{user?.experience} Experience</p>
-              
+              <p className="text-sm text-gray-500 mt-2">
+                {user?.experience} Experience
+              </p>
+
               <div className="mt-4 p-4 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
-                <h4 className="font-semibold text-green-800 mb-2">Teaching Subjects</h4>
+                <h4 className="font-semibold text-green-800 mb-2">
+                  Teaching Subjects
+                </h4>
                 <div className="flex flex-wrap gap-2">
                   {user?.subjects?.map((subject: string, index: number) => (
                     <motion.span
@@ -84,7 +109,9 @@ const TeacherProfile: React.FC = () => {
               </div>
 
               <div className="mt-4 p-4 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border border-blue-200">
-                <h4 className="font-semibold text-blue-800 mb-2">Assigned Classes</h4>
+                <h4 className="font-semibold text-blue-800 mb-2">
+                  Assigned Classes
+                </h4>
                 <div className="space-y-1">
                   {user?.classes?.map((className: string, index: number) => (
                     <motion.div
@@ -129,7 +156,9 @@ const TeacherProfile: React.FC = () => {
                         </div>
                         <div>
                           <p className="text-sm text-gray-600">{item.label}</p>
-                          <p className="font-medium text-gray-800">{item.value}</p>
+                          <p className="font-medium text-gray-800">
+                            {item.value}
+                          </p>
                         </div>
                       </motion.div>
                     );

@@ -1,24 +1,37 @@
-"use client"
+"use client";
 
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { FileText, Plus, Calendar, Users, CheckCircle, Clock, Edit, Eye } from 'lucide-react';
-import Card from '../UI/Card';
-import MetricCard from '../UI/MetricCard';
-import { assignments, classes } from '../../data/dummyData';
+import React, { useState } from "react";
+import { motion } from "framer-motion";
+import {
+  FileText,
+  Plus,
+  Calendar,
+  Users,
+  CheckCircle,
+  Clock,
+  Edit,
+  Eye,
+} from "lucide-react";
+import Card from "../ui/Card";
+import MetricCard from "../ui/MetricCard";
+import { assignments, classes } from "../../data/dummyData";
 
 const TeacherAssignments: React.FC = () => {
-  const [filter, setFilter] = useState('all');
+  const [filter, setFilter] = useState("all");
   const [showCreateForm, setShowCreateForm] = useState(false);
 
-  const filteredAssignments = assignments.filter(assignment => {
-    if (filter === 'all') return true;
+  const filteredAssignments = assignments.filter((assignment) => {
+    if (filter === "all") return true;
     return assignment.status === filter;
   });
 
   const totalAssignments = assignments.length;
-  const pendingAssignments = assignments.filter(a => a.status === 'pending').length;
-  const completedAssignments = assignments.filter(a => a.status === 'submitted').length;
+  const pendingAssignments = assignments.filter(
+    (a) => a.status === "pending"
+  ).length;
+  const completedAssignments = assignments.filter(
+    (a) => a.status === "submitted"
+  ).length;
 
   return (
     <div className="space-y-6">
@@ -27,8 +40,12 @@ const TeacherAssignments: React.FC = () => {
         animate={{ opacity: 1, y: 0 }}
         className="text-center"
       >
-        <h1 className="text-3xl font-bold text-gray-800 mb-2">Manage Assignments</h1>
-        <p className="text-gray-600">Create and track assignments for your classes</p>
+        <h1 className="text-3xl font-bold text-gray-800 mb-2">
+          Manage Assignments
+        </h1>
+        <p className="text-gray-600">
+          Create and track assignments for your classes
+        </p>
       </motion.div>
 
       {/* Assignment Metrics */}
@@ -58,7 +75,10 @@ const TeacherAssignments: React.FC = () => {
         />
         <MetricCard
           title="Average Submissions"
-          value={`${Math.round((assignments.reduce((sum, a) => sum + a.totalSubmissions, 0) / assignments.length))}%`}
+          value={`${Math.round(
+            assignments.reduce((sum, a) => sum + a.totalSubmissions, 0) /
+              assignments.length
+          )}%`}
           icon={Users}
           color="purple"
         />
@@ -74,24 +94,24 @@ const TeacherAssignments: React.FC = () => {
           <div className="flex items-center justify-between">
             <div className="flex space-x-1 bg-gray-100 p-1 rounded-lg">
               {[
-                { key: 'all', label: 'All Assignments' },
-                { key: 'pending', label: 'Active' },
-                { key: 'submitted', label: 'Completed' }
-              ].map(tab => (
+                { key: "all", label: "All Assignments" },
+                { key: "pending", label: "Active" },
+                { key: "submitted", label: "Completed" },
+              ].map((tab) => (
                 <button
                   key={tab.key}
                   onClick={() => setFilter(tab.key)}
                   className={`px-4 py-2 rounded-md text-sm font-medium transition-all ${
                     filter === tab.key
-                      ? 'bg-white text-green-600 shadow-sm'
-                      : 'text-gray-600 hover:text-gray-800'
+                      ? "bg-white text-green-600 shadow-sm"
+                      : "text-gray-600 hover:text-gray-800"
                   }`}
                 >
                   {tab.label}
                 </button>
               ))}
             </div>
-            
+
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
@@ -137,15 +157,17 @@ const TeacherAssignments: React.FC = () => {
                   </select>
                 </div>
               </div>
-              
+
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
                     Class
                   </label>
                   <select className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
-                    {classes.map(cls => (
-                      <option key={cls.id}>{cls.name} - Section {cls.section}</option>
+                    {classes.map((cls) => (
+                      <option key={cls.id}>
+                        {cls.name} - Section {cls.section}
+                      </option>
                     ))}
                   </select>
                 </div>
@@ -159,7 +181,7 @@ const TeacherAssignments: React.FC = () => {
                   />
                 </div>
               </div>
-              
+
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                   Description
@@ -170,7 +192,7 @@ const TeacherAssignments: React.FC = () => {
                   placeholder="Enter assignment description and instructions"
                 ></textarea>
               </div>
-              
+
               <div className="flex items-center justify-end space-x-3">
                 <button
                   type="button"
@@ -209,55 +231,81 @@ const TeacherAssignments: React.FC = () => {
               <div className="flex items-start justify-between">
                 <div className="flex-1">
                   <div className="flex items-center space-x-3 mb-3">
-                    <div className={`p-2 rounded-lg ${
-                      assignment.status === 'submitted' 
-                        ? 'bg-green-100 text-green-600' 
-                        : 'bg-yellow-100 text-yellow-600'
-                    }`}>
+                    <div
+                      className={`p-2 rounded-lg ${
+                        assignment.status === "submitted"
+                          ? "bg-green-100 text-green-600"
+                          : "bg-yellow-100 text-yellow-600"
+                      }`}
+                    >
                       <FileText className="w-5 h-5" />
                     </div>
                     <div>
-                      <h3 className="text-lg font-semibold text-gray-800">{assignment.title}</h3>
-                      <p className="text-sm text-gray-600">{assignment.subject} • {assignment.class}</p>
+                      <h3 className="text-lg font-semibold text-gray-800">
+                        {assignment.title}
+                      </h3>
+                      <p className="text-sm text-gray-600">
+                        {assignment.subject} • {assignment.class}
+                      </p>
                     </div>
                   </div>
-                  
+
                   <p className="text-gray-700 mb-4">{assignment.description}</p>
-                  
+
                   <div className="flex items-center space-x-6 text-sm text-gray-600">
                     <div className="flex items-center space-x-1">
                       <Calendar className="w-4 h-4" />
-                      <span>Due: {new Date(assignment.dueDate).toLocaleDateString()}</span>
+                      <span>
+                        Due: {new Date(assignment.dueDate).toLocaleDateString()}
+                      </span>
                     </div>
-                    
+
                     <div className="flex items-center space-x-1">
                       <Users className="w-4 h-4" />
-                      <span>{assignment.totalSubmissions}/{assignment.totalStudents} submitted</span>
+                      <span>
+                        {assignment.totalSubmissions}/{assignment.totalStudents}{" "}
+                        submitted
+                      </span>
                     </div>
-                    
+
                     <div className="flex items-center space-x-1">
                       <CheckCircle className="w-4 h-4" />
-                      <span>{Math.round((assignment.totalSubmissions / assignment.totalStudents) * 100)}% completion</span>
+                      <span>
+                        {Math.round(
+                          (assignment.totalSubmissions /
+                            assignment.totalStudents) *
+                            100
+                        )}
+                        % completion
+                      </span>
                     </div>
                   </div>
-                  
+
                   {/* Progress Bar */}
                   <div className="mt-3">
                     <div className="flex justify-between text-xs text-gray-500 mb-1">
                       <span>Submission Progress</span>
-                      <span>{assignment.totalSubmissions}/{assignment.totalStudents}</span>
+                      <span>
+                        {assignment.totalSubmissions}/{assignment.totalStudents}
+                      </span>
                     </div>
                     <div className="w-full bg-gray-200 rounded-full h-2">
                       <motion.div
                         initial={{ width: 0 }}
-                        animate={{ width: `${(assignment.totalSubmissions / assignment.totalStudents) * 100}%` }}
+                        animate={{
+                          width: `${
+                            (assignment.totalSubmissions /
+                              assignment.totalStudents) *
+                            100
+                          }%`,
+                        }}
                         transition={{ delay: 0.5 + index * 0.1, duration: 0.8 }}
                         className="bg-gradient-to-r from-green-500 to-emerald-600 h-2 rounded-full"
                       ></motion.div>
                     </div>
                   </div>
                 </div>
-                
+
                 <div className="ml-6 flex flex-col space-y-2">
                   <motion.button
                     whileHover={{ scale: 1.05 }}
@@ -267,7 +315,7 @@ const TeacherAssignments: React.FC = () => {
                     <Eye className="w-4 h-4" />
                     <span>View</span>
                   </motion.button>
-                  
+
                   <motion.button
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
@@ -276,13 +324,15 @@ const TeacherAssignments: React.FC = () => {
                     <Edit className="w-4 h-4" />
                     <span>Edit</span>
                   </motion.button>
-                  
-                  <span className={`px-3 py-1 rounded-full text-xs font-medium text-center ${
-                    assignment.status === 'submitted' 
-                      ? 'bg-green-100 text-green-800' 
-                      : 'bg-yellow-100 text-yellow-800'
-                  }`}>
-                    {assignment.status === 'submitted' ? 'Completed' : 'Active'}
+
+                  <span
+                    className={`px-3 py-1 rounded-full text-xs font-medium text-center ${
+                      assignment.status === "submitted"
+                        ? "bg-green-100 text-green-800"
+                        : "bg-yellow-100 text-yellow-800"
+                    }`}
+                  >
+                    {assignment.status === "submitted" ? "Completed" : "Active"}
                   </span>
                 </div>
               </div>

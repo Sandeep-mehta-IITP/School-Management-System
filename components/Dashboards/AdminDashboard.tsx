@@ -3,8 +3,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Users, Shield, Server, Activity, AlertTriangle, CheckCircle, TrendingUp, Database, Settings, Bell } from 'lucide-react';
-import Card from '../UI/Card';
-import MetricCard from '../UI/MetricCard';
+import Card from '../ui/Card';
+import MetricCard from '../ui/MetricCard';
 import { useAuth } from '../../contexts/AuthContext';
 
 const AdminDashboard: React.FC = () => {

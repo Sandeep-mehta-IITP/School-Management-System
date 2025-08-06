@@ -3,8 +3,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Users, BookOpen, TrendingUp, DollarSign, Calendar, Award, Bell, FileText } from 'lucide-react';
-import Card from '../UI/Card';
-import MetricCard from '../UI/MetricCard';
+import Card from '../ui/Card';
+import MetricCard from '../ui/MetricCard';
 import { useAuth } from '../../contexts/AuthContext';
 
 const PrincipalDashboard: React.FC = () => {

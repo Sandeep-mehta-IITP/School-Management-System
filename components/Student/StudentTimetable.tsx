@@ -1,38 +1,122 @@
-"use client"
+"use client";
 
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Clock, MapPin, User } from 'lucide-react';
-import Card from '../UI/Card';
-import { timetable } from '../../data/dummyData';
+import React from "react";
+import { motion } from "framer-motion";
+import { Clock, MapPin, User } from "lucide-react";
+import Card from "../ui/Card";
+import { timetable } from "../../data/dummyData";
 
 const StudentTimetable: React.FC = () => {
-  const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
-  
+  const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
+
   // Extended timetable for all days
   const fullTimetable = [
     ...timetable,
-    { day: "Wednesday", periods: [
-      { time: "9:00-10:00", subject: "Biology", teacher: "Mark Wilson", room: "302" },
-      { time: "10:00-11:00", subject: "Chemistry", teacher: "Emily Davis", room: "301" },
-      { time: "11:30-12:30", subject: "Mathematics", teacher: "Sarah Williams", room: "101" },
-      { time: "12:30-1:30", subject: "Physics", teacher: "John Smith", room: "201" },
-      { time: "2:30-3:30", subject: "English", teacher: "Lisa Anderson", room: "102" }
-    ]},
-    { day: "Thursday", periods: [
-      { time: "9:00-10:00", subject: "History", teacher: "David Miller", room: "103" },
-      { time: "10:00-11:00", subject: "English", teacher: "Lisa Anderson", room: "102" },
-      { time: "11:30-12:30", subject: "Physics", teacher: "John Smith", room: "201" },
-      { time: "12:30-1:30", subject: "Mathematics", teacher: "Sarah Williams", room: "101" },
-      { time: "2:30-3:30", subject: "Chemistry", teacher: "Emily Davis", room: "301" }
-    ]},
-    { day: "Friday", periods: [
-      { time: "9:00-10:00", subject: "Mathematics", teacher: "Sarah Williams", room: "101" },
-      { time: "10:00-11:00", subject: "Biology", teacher: "Mark Wilson", room: "302" },
-      { time: "11:30-12:30", subject: "English", teacher: "Lisa Anderson", room: "102" },
-      { time: "12:30-1:30", subject: "History", teacher: "David Miller", room: "103" },
-      { time: "2:30-3:30", subject: "Physics", teacher: "John Smith", room: "201" }
-    ]}
+    {
+      day: "Wednesday",
+      periods: [
+        {
+          time: "9:00-10:00",
+          subject: "Biology",
+          teacher: "Mark Wilson",
+          room: "302",
+        },
+        {
+          time: "10:00-11:00",
+          subject: "Chemistry",
+          teacher: "Emily Davis",
+          room: "301",
+        },
+        {
+          time: "11:30-12:30",
+          subject: "Mathematics",
+          teacher: "Sarah Williams",
+          room: "101",
+        },
+        {
+          time: "12:30-1:30",
+          subject: "Physics",
+          teacher: "John Smith",
+          room: "201",
+        },
+        {
+          time: "2:30-3:30",
+          subject: "English",
+          teacher: "Lisa Anderson",
+          room: "102",
+        },
+      ],
+    },
+    {
+      day: "Thursday",
+      periods: [
+        {
+          time: "9:00-10:00",
+          subject: "History",
+          teacher: "David Miller",
+          room: "103",
+        },
+        {
+          time: "10:00-11:00",
+          subject: "English",
+          teacher: "Lisa Anderson",
+          room: "102",
+        },
+        {
+          time: "11:30-12:30",
+          subject: "Physics",
+          teacher: "John Smith",
+          room: "201",
+        },
+        {
+          time: "12:30-1:30",
+          subject: "Mathematics",
+          teacher: "Sarah Williams",
+          room: "101",
+        },
+        {
+          time: "2:30-3:30",
+          subject: "Chemistry",
+          teacher: "Emily Davis",
+          room: "301",
+        },
+      ],
+    },
+    {
+      day: "Friday",
+      periods: [
+        {
+          time: "9:00-10:00",
+          subject: "Mathematics",
+          teacher: "Sarah Williams",
+          room: "101",
+        },
+        {
+          time: "10:00-11:00",
+          subject: "Biology",
+          teacher: "Mark Wilson",
+          room: "302",
+        },
+        {
+          time: "11:30-12:30",
+          subject: "English",
+          teacher: "Lisa Anderson",
+          room: "102",
+        },
+        {
+          time: "12:30-1:30",
+          subject: "History",
+          teacher: "David Miller",
+          room: "103",
+        },
+        {
+          time: "2:30-3:30",
+          subject: "Physics",
+          teacher: "John Smith",
+          room: "201",
+        },
+      ],
+    },
   ];
 
   return (
@@ -42,7 +126,9 @@ const StudentTimetable: React.FC = () => {
         animate={{ opacity: 1, y: 0 }}
         className="text-center"
       >
-        <h1 className="text-3xl font-bold text-gray-800 mb-2">Class Timetable</h1>
+        <h1 className="text-3xl font-bold text-gray-800 mb-2">
+          Class Timetable
+        </h1>
         <p className="text-gray-600">Your weekly class schedule</p>
       </motion.div>
 
@@ -56,16 +142,27 @@ const StudentTimetable: React.FC = () => {
             <table className="w-full">
               <thead>
                 <tr className="border-b border-gray-200">
-                  <th className="text-left py-3 px-4 font-semibold text-gray-800">Time</th>
-                  {days.map(day => (
-                    <th key={day} className="text-center py-3 px-4 font-semibold text-gray-800 min-w-[150px]">
+                  <th className="text-left py-3 px-4 font-semibold text-gray-800">
+                    Time
+                  </th>
+                  {days.map((day) => (
+                    <th
+                      key={day}
+                      className="text-center py-3 px-4 font-semibold text-gray-800 min-w-[150px]"
+                    >
                       {day}
                     </th>
                   ))}
                 </tr>
               </thead>
               <tbody>
-                {['9:00-10:00', '10:00-11:00', '11:30-12:30', '12:30-1:30', '2:30-3:30'].map((timeSlot, timeIndex) => (
+                {[
+                  "9:00-10:00",
+                  "10:00-11:00",
+                  "11:30-12:30",
+                  "12:30-1:30",
+                  "2:30-3:30",
+                ].map((timeSlot, timeIndex) => (
                   <tr key={timeSlot} className="border-b border-gray-100">
                     <td className="py-4 px-4 font-medium text-gray-700 bg-gray-50">
                       <div className="flex items-center space-x-2">
@@ -73,10 +170,12 @@ const StudentTimetable: React.FC = () => {
                         <span>{timeSlot}</span>
                       </div>
                     </td>
-                    {days.map(day => {
-                      const daySchedule = fullTimetable.find(d => d.day === day);
+                    {days.map((day) => {
+                      const daySchedule = fullTimetable.find(
+                        (d) => d.day === day
+                      );
                       const period = daySchedule?.periods[timeIndex];
-                      
+
                       return (
                         <td key={`${day}-${timeSlot}`} className="py-4 px-4">
                           {period ? (
@@ -101,7 +200,9 @@ const StudentTimetable: React.FC = () => {
                               </div>
                             </motion.div>
                           ) : (
-                            <div className="text-center text-gray-400 text-sm">-</div>
+                            <div className="text-center text-gray-400 text-sm">
+                              -
+                            </div>
                           )}
                         </td>
                       );
