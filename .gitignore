@@ -1,0 +1,49 @@
+# Node modules
+node_modules/
+
+# Build output
+.next/
+out/
+dist/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Env files
+.env
+.env.*.local
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Vercel
+.vercel/
+
+# Optional: local config files
+*.local
+
+# Optional: IDE/editor configs
+.vscode/
+.idea/
+
+# Optional: Mac system files
+*.swp
+
+# Coverage (if using testing tools like Jest)
+coverage/
+
+# Next.js cache
+.next/cache/
+
+# TypeScript build output
+*.tsbuildinfo
+
+# SASS cache
+.sass-cache/
+
+# Optional: ignore static exports (if not using `next export`)
+export/
